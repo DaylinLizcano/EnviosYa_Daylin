@@ -107,11 +107,55 @@ public class CentralEnvios {
     }
         return mensaje;
         
-  }      // RF2. Registrar paquete - boton "Registrar paquete"
+  }     
+   
+// RF2. Registrar paquete - boton "Registrar paquete"
+   
     public String registrarPaquete(String guia, String destino, double peso) {
-        return "registrarPaquete: sin implementar";
+        
+        if(guia == null || guia.isEmpty() || destino == null || destino.isEmpty()){
+            return "ERROR: guia y destino son obligatorios";
+        }
+        
+        if(buscarPaquete(guia) != null){
+            return "ERROR: " + guia + " ya existe ";
+        }
+        
+        if(peso <= 0){
+            return "ERROR: el peso debe ser mayor que 0";
+        }
+        
+        Paquete nuevo = new Paquete (guia, destino, peso);
+        Vehiculo asignado = asignarPaquete(nuevo);
+        
+        if (asignado != null) {
+            return "Paquete " + nuevo.getGuia() + " asignado a " + asignado.getPlaca()
+                 + " (quedan " + asignado.getCapacidadLibre() + " kg)";
+        } else {
+            return "Paquete " + nuevo.getGuia() + " enviado a pendientes";
+        }
     }
+    private Vehiculo asignarPaquete(Paquete p) {
+        Vehiculo mejor = null;
+
+        for (Vehiculo v : vehiculos) {
+            if (v.getEstado().equalsIgnoreCase("DISPONIBLE") && v.getCapacidadLibre() >= p.getPeso()) {
+                if (mejor == null || v.getCapacidadLibre() > mejor.getCapacidadLibre()) {
+                    mejor = v;
+                }
+            }
+        }
+
+        if (mejor != null) {
+            mejor.getPaquetes().add(p);
+        } else {
+            paquetes.add(p);
+        }
+        return mejor;
+    }
+    
     // RF3. Enviar vehiculo a taller - boton "Enviar a taller"
+    
     public String enviarATaller(String placa) {
         return "enviarATaller: sin implementar";
     }

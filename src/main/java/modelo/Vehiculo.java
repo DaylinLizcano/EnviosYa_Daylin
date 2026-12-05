@@ -39,15 +39,15 @@ public class Vehiculo {
         this.estado = estado;
     }
     
-    public int getCargaActual() {
-        int total = 0;
+    public double getCargaActual() {
+        double total = 0;
         for (Paquete p : paquetes) {
             total = total + p.getPeso();
         }
         return total;
     }
 
-    public int getCapacidadLibre() {
+    public double getCapacidadLibre() {
         return capacidad - getCargaActual();
     }
 
