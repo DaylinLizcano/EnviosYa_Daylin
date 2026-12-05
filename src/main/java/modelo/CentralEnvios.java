@@ -155,8 +155,39 @@ public class CentralEnvios {
     }
     
     // RF3. Enviar vehiculo a taller - boton "Enviar a taller"
-    
-    public String enviarATaller(String placa) {
-        return "enviarATaller: sin implementar";
+        
+        public String enviarATaller(String placa) {
+        if (placa == null || placa.isEmpty()) {
+            return "ERROR: la placa es obligatoria";
+        }
+
+        Vehiculo v = buscarVehiculo(placa);
+        if (v == null) {
+            return "ERROR: no existe un vehículo con placa " + placa;
+        }
+
+        if (v.getEstado().equalsIgnoreCase("EN TALLER")) {
+            return "ERROR: el vehículo " + placa + " ya está en taller";
+        }
+
+        v.setEstado("EN TALLER");
+
+        int reasignados = 0;
+        int aPendientes = 0;
+
+        for (Paquete p : v.getPaquetes()) {
+            Vehiculo destino = asignarPaquete(p);
+            if (destino != null) {
+                reasignados++;
+            } else {
+                aPendientes++;
+            }
+        }
+
+        v.getPaquetes().clear();
+
+        return "Vehículo " + v.getPlaca() + " enviado a taller. "
+             + "Reasignados: " + reasignados + " | A pendientes: " + aPendientes;
+        }   
     }
-}
+
